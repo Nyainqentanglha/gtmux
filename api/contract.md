@@ -536,6 +536,11 @@ into collapsible steps). Drives the phone's and browser's "对话/chat" view. A 
 capability for the parsing rules (multi-segment replies, reject-feedback, harness
 stripping, incremental cache).
 
+For an Antigravity pane missing its hook association, the reader can identify the
+conversation by the unique `$AGY_HOME/presence/<uuid>.lock` file its verified
+foreground client holds open across two terminal checks. A successful read uses
+the same `recovered` header and leaves the stored association untouched.
+
 **Independent recovery.** When the primary index is missing or malformed, a bounded
 scan of at most 128 independent frontend receipts may recover a read-only history
 identity. It requires one fresh, exact-home/location attachment and strict client,

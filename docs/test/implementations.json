@@ -8225,5 +8225,22 @@
     "selectors": [
       "ESN-004 clear cancels pending debounced saveTimer so stale diagnostics never write after teardown"
     ]
+  },
+  "internal/codexterminal/agy_conversation_test.go": {
+    "cases": [
+      "AGCR-001"
+    ],
+    "selectors": [
+      "TestAGCR001ForegroundPresence",
+      "TestAGCR001OpenPresenceDescriptors"
+    ]
+  },
+  "internal/app/agy_chat_test.go": {
+    "cases": [
+      "AGCR-002"
+    ],
+    "selectors": [
+      "TestAGCR002PaneChatRecoversOnlyMissingAgyAssociation"
+    ]
   }
 }

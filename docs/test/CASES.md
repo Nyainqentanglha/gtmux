@@ -2,12 +2,12 @@
 
 [中文](CASES.zh.md) · [Test system](TEST-PLAN.md) · [Complete CSV](CASES.csv)
 
-The catalogue covers 1642 test/harness source files. Each CSV row lists stable ID, layer, stack, source/line, original description, dynamic flag and design origin. Layer links contain the complete lists for filtering/spreadsheets; names remain verbatim for source lookup.
+The catalogue covers 1644 test/harness source files. Each CSV row lists stable ID, layer, stack, source/line, original description, dynamic flag and design origin. Layer links contain the complete lists for filtering/spreadsheets; names remain verbatim for source lookup.
 
 | Layer | Static index entries | Complete case list |
 | --- | --- | --- |
-| L1 · Unit / pure logic | 4047 | [L1.csv](cases/L1.csv) |
-| L2 · Component / contract | 2903 | [L2.csv](cases/L2.csv) |
+| L1 · Unit / pure logic | 4049 | [L1.csv](cases/L1.csv) |
+| L2 · Component / contract | 2904 | [L2.csv](cases/L2.csv) |
 | L3 · Runtime integration | 174 | [L3.csv](cases/L3.csv) |
 | L4 · Application journeys | 152 | [L4.csv](cases/L4.csv) |
 | M · Manual / device | 13 | [M.csv](cases/M.csv) |
@@ -49,6 +49,8 @@ Refresh with `python3 scripts/test_design.py --refresh`; only reviewed/mapped ch
 | ASC-012 | Every preview pixel intersected under actual preview_width/point_width and preview_height/point_height is opaque black independent of original colors. Neither axis may borrow the other axis rounded scale. Region/frame transforms and original image remain unchanged; ordinary scale and existing annotations keep their assertions. This is the actual synthetic production rendering path, without a ScreenCaptureKit capture or TCC claim. |
 | ASC-013 | The duplicate is already closed before admission return for both success and error. Caller success preserves the value, original caller descriptor stays open, and no permit is lost/double-released. Negative control retains the pre-fix success order with only the observation seam and fails on an open duplicate; no probabilistic scheduler race or actual OS leak is claimed. Existing cancellation and SDK quarantine tests retain their assertions. |
 | AGY-BG-001 | Stop with fullyIdle:false stamps bg count and cleaned command/subagent label; Stop with fullyIdle:true clears bg; GatherAgents detects narrow-wrapped live TUI task counts/banners and clears stale bg markers once the idle TUI shows no tasks; and DetailScreen header subtitle shows ⧗ in the background / ⧗ 后台运行中 when bg is active without error. |
+| AGCR-001 | Only a single stable UUID from the configured presence directory is returned. Other terminal clients, changed client identity, wrong terminal, conflicting IDs and unrelated paths yield no session. |
+| AGCR-002 | Recovery returns the exact conversation and marks it recovered without creating a resume record. Missing evidence stays unassociated and the saved record keeps precedence. |
 | AGY-001 | agy appears in all Tier 2 projections, resolves antigravity and antigravity-cli aliases, and maps agy binary to canonical key agy. |
 | AGY-002 | Named gtmux hook writes flat SessionStart/PreInvocation/Stop and grouped PostToolUse with matcher *, omits PreToolUse, preserves foreign hooks, respects enabled:false, detects missing/wrong bindings, and cleanly removes only gtmux on uninstall. |
 | AGY-003 | PreInvocation 1 opens turn with cleaned lastUserInput; PreInvocation >1 resolves as Resumed; Stop maps USER_CANCELED to Interrupt and ERROR/MAX_INVOCATIONS to StopFailure; non-detached invocations emit valid JSON stdout ({} or {"decision":"stop"}). |

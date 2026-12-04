@@ -45,6 +45,12 @@ or no readable log.
 - **WHEN** the pane has a verified association but no recorded messages
 - **THEN** the parser returns an empty list (not an error)
 
+#### Scenario: Antigravity Chat without a hook record
+
+- **WHEN** a pane has no usable hook record and the same foreground Antigravity process holds one conversation presence file in the configured home across two terminal checks
+- **THEN** the pane transcript reader MAY return that conversation with the recovered association marker
+- **AND** ambiguous or changing evidence keeps the conversation unassociated, and the read leaves persisted bindings untouched
+
 #### Scenario: Missing or damaged association
 
 - **WHEN** a pane's primary association is missing or malformed

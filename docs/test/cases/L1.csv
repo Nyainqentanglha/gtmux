@@ -790,6 +790,8 @@ MAP-2f4616d9d325,L1,reviewed implementation,internal/codexrpc/screenshot_input_t
 MAP-7bcaec9ec776,L1,reviewed implementation,internal/codexrpc/screenshot_input_test.go,83,reviewed-selector,TestSSI001RefusalsAndUncertaintyNeverMutateOrReplay,False,SSI-001
 MAP-570ce9eacef7,L1,reviewed implementation,internal/codexrpc/screenshot_input_test.go,121,reviewed-selector,TestSSI001LastMomentHoldStopsActiveInput,False,SSI-001
 MAP-bf7d87f214f5,L1,reviewed implementation,internal/codexrpc/screenshot_workflow_test.go,9,reviewed-selector,TestSCW005UnknownFlagsRefuseWithoutInventingHumanApproval,False,SCW-005
+MAP-0d03c8f3de24,L1,go:internal,internal/codexterminal/agy_conversation_test.go,12,reviewed-selector,TestAGCR001ForegroundPresence,False,AGCR-001
+MAP-053bbd684c73,L1,go:internal,internal/codexterminal/agy_conversation_test.go,71,reviewed-selector,TestAGCR001OpenPresenceDescriptors,False,AGCR-001
 MAP-ca474c60460f,L1,reviewed implementation,internal/codexterminal/claude_foreground_test.go,45,reviewed-selector,TestAHR001_InspectAgyVerifiesForegroundShellChild,False,"AHR-001,HRB-017"
 LEG-a0e23aa15f05,L1,Go core / CLI / server,internal/codexterminal/client_test.go,16,Test,TestWrappedCodexRequiresForegroundTerminalInput,False,legacy-not-retrospectively-reviewed
 LEG-0c669bc678ef,L1,Go core / CLI / server,internal/codexterminal/client_test.go,18,subtest,[dynamic subtest],True,legacy-not-retrospectively-reviewed

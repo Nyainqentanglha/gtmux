@@ -24,6 +24,7 @@ import (
 	"github.com/chenchaoyi/gtmux/internal/agentclient"
 	"github.com/chenchaoyi/gtmux/internal/agents"
 	"github.com/chenchaoyi/gtmux/internal/artifact"
+	"github.com/chenchaoyi/gtmux/internal/codexterminal"
 	"github.com/chenchaoyi/gtmux/internal/diag"
 	"github.com/chenchaoyi/gtmux/internal/dispatch"
 	"github.com/chenchaoyi/gtmux/internal/dispatchbridge"
@@ -975,9 +976,30 @@ func transcriptPaneReadFull(id string, earlier, limit int, ifNoneMatch string, i
 		return empty, meta, server.ErrConversationUnassociated
 	}
 	if !ok {
-		return empty, meta, server.ErrConversationUnassociated
+		rec, recovered = recoverAgyChat(id, loc)
+		if !recovered {
+			return empty, meta, server.ErrConversationUnassociated
+		}
 	}
 	return transcriptRecordReadFull(id, rec, recovered, earlier, limit, ifNoneMatch, includeContext, rawContext)
+}
+
+var liveAgyConversation = codexterminal.AgyConversation
+
+func recoverAgyChat(pane, loc string) (resume.Record, bool) {
+	// A retired or foreign record still occupies this location.
+	if _, exists := resume.Load(loc); exists {
+		return resume.Record{}, false
+	}
+	sid := liveAgyConversation(pane, loc, transcript.AgyHome())
+	if sid == "" {
+		return resume.Record{}, false
+	}
+	// A hook may have published a new binding during the foreground check.
+	if _, exists := resume.Load(loc); exists {
+		return resume.Record{}, false
+	}
+	return resume.Record{Agent: "agy", SessionID: sid}, true
 }
 
 func transcriptRecordRead(id string, rec resume.Record, recovered bool, earlier, limit int) ([]byte, server.TranscriptMeta, error) {
