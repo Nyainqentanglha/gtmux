@@ -1,0 +1,35 @@
+{
+  "id": "agy-chat-recovery-20261204",
+  "status": "reviewed",
+  "review": {
+    "reviewer": "Codex, implementation owner self-review",
+    "date": "2026-12-04",
+    "decision": "Exercise the live foreground evidence and the pane Chat read path before changing the implementation.",
+    "notes": "Synthetic fixtures cover association and transcript results. A separate host smoke check covers the actual resumed pane and HTTP response. Device rendering is outside these tests."
+  },
+  "cases": [
+    {
+      "id": "AGCR-001",
+      "layer": "L1",
+      "description": "Identify the current Antigravity session from a single presence file held by the verified foreground client in the configured home.",
+      "setup": "Use synthetic foreground process and descriptor observations, including a second conversation, a foreign home and unrelated file names.",
+      "action": "Resolve a stable session and repeat with absent, ambiguous, changing or mismatched evidence.",
+      "expected": "Only a single stable UUID from the configured presence directory is returned. Other terminal clients, changed client identity, wrong terminal, conflicting IDs and unrelated paths yield no session.",
+      "planned_files": [
+        "internal/codexterminal/agy_conversation_test.go"
+      ]
+    },
+    {
+      "id": "AGCR-002",
+      "layer": "L2",
+      "description": "Read the phone Chat transcript for an Antigravity pane missing its hook association.",
+      "setup": "Use an isolated home, a pane locator, two Antigravity transcript fixtures and an injected live conversation lookup.",
+      "action": "Read the recent pane transcript without a primary record, with unverified evidence, and with an incumbent record.",
+      "expected": "Recovery returns the exact conversation and marks it recovered without creating a resume record. Missing evidence stays unassociated and the saved record keeps precedence.",
+      "planned_files": [
+        "internal/app/agy_chat_test.go"
+      ]
+    }
+  ],
+  "seal": "7b12d3e66f5b955c11028ce3477d976e884333c00f681916e2dde5e39a65855c"
+}
